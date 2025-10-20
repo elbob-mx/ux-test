@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Diseñador Gráfico a UX/UI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            // Usamos 'media' para evitar conflictos con el JavaScript de control de tema
+            darkMode: 'media',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Archivo', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Modo Claro: Color de fondo y texto por defecto, con TRANSICIÓN */
+        .light-theme {
+            background-color: #ffffff;
+            /* Tailwind white */
+            color: #111827;
+            /* Tailwind gray-900 */
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        /* Modo Oscuro: Color de fondo y texto invertidos, con TRANSICIÓN */
+        .dark-theme {
+            background-color: #111827;
+            /* Tailwind gray-900 */
+            color: #ffffff;
+            /* Tailwind white */
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        /* Fuerza la inversión en los párrafos sutiles para el modo oscuro */
+        .dark-theme .subtle-text {
+            color: #D1D5DB;
+            /* Tailwind gray-300 */
+        }
+
+        /* Restaura el color del párrafo sutil en modo claro */
+        .light-theme .subtle-text {
+            color: #4B5563;
+            /* Tailwind gray-700 */
+        }
+    </style>
+</head>
+
+<body class="font-sans" data-theme="light">
+
+    <button id="theme-toggle" class="fixed top-4 right-4 z-50 p-3 lg:p-4 rounded-full shadow-lg transition-all duration-300 
+        bg-gray-900 text-white hover:bg-blue-600 
+        dark:bg-white dark:text-gray-900 dark:hover:bg-blue-600 dark:hover:text-gray-900">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 lg:w-7 lg:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+    </button>
+
+    <main class="min-h-screen">
+
+        <section id="section-0" class="section-page pt-32 min-h-screen flex items-center justify-center p-6 lg:p-8">
+            <div class="max-w-4xl mx-auto text-center space-y-4 lg:space-y-6">
+                <p class="text-lg md:text-xl font-medium text-blue-600">El Viaje</p>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">De Píxeles a Personas: Mi Transición de Diseño Gráfico a UX/UI.</h1>
+                <p class="text-base md:text-lg">Este portfolio narra mi evolución, mostrando cómo los fundamentos de marca y composición se convirtieron en la base para diseñar experiencias centradas en el usuario.</p>
+                <a href="#section-1" class="inline-block px-6 py-2 md:px-8 md:py-3 mt-4 text-white bg-blue-600 rounded-lg shadow-md hover:bg-blue-500 transition-all duration-300">Explorar Mi Trabajo</a>
+            </div>
+        </section>
+
+        <section id="section-1" class="section-page min-h-screen flex items-center p-6 lg:p-8">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <div class="space-y-3 md:space-y-4 order-2 md:order-1">
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-600">Identidad de Marca</h2>
+                    <p class="text-base md:text-lg">Mi punto de partida. Durante 5 años, la creación de logotipos y sistemas visuales fue mi enfoque, asegurando que cada marca tuviera voz y coherencia visual.</p>
+                    <p class="mt-4 text-sm md:text-base text-gray-700 subtle-text">
+                        <strong class="font-semibold">Hice:</strong> Rediseño de identidad de marca |
+                        <strong class="font-semibold">Para este cliente:</strong> "BioFuel Energy" (Icono Stock) |
+                        <strong class="font-semibold">Utilizando:</strong> Adobe Illustrator, Teoría del color |
+                        <strong class="font-semibold">Resultado:</strong> Aumento del 30% en reconocimiento de marca en encuestas internas.
+                    </p>
+                </div>
+                <div class="bg-gray-200 h-64 md:h-80 rounded-xl flex items-center justify-center text-gray-500 order-1 md:order-2">
+                    [BANNER: Ejemplo de 3 Logotipos aquí]
+                </div>
+            </div>
+        </section>
+
+        <section id="section-2" class="section-page min-h-screen flex items-center p-6 lg:p-8">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <div class="bg-gray-200 h-64 md:h-80 rounded-xl flex items-center justify-center text-gray-500 order-1">
+                    [BANNER: Maqueta de Catálogo Físico]
+                </div>
+                <div class="space-y-3 md:space-y-4 order-2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-600">Diseño Editorial y Físico</h2>
+                    <p class="text-base md:text-lg">La disciplina de los catálogos y folletos me enseñó la importancia de la jerarquía visual, la legibilidad y la estructura de la información a gran escala.</p>
+                    <p class="mt-4 text-sm md:text-base text-gray-700 subtle-text">
+                        <strong class="font-semibold">Hice:</strong> Diseño completo de Catálogo de Productos (300 páginas) |
+                        <strong class="font-semibold">Para este cliente:</strong> "Global Tech Retail" |
+                        <strong class="font-semibold">Utilizando:</strong> Adobe InDesign, Grillas modulares |
+                        <strong class="font-semibold">Resultado:</strong> Reducción del 15% en errores de impresión y mejora en la navegabilidad.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-3" class="section-page min-h-screen flex items-center p-8">
+            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-4">
+                    <h2 class="text-4xl font-bold text-blue-600">Merchandising y Promocionales</h2>
+                    <p class="text-lg">Diseñar para playeras, tazas y otros artículos me dio una comprensión práctica de las limitaciones técnicas y la experiencia de uso del producto final.</p>
+                    <p class="mt-4 text-gray-700 subtle-text">
+                        <strong class="font-semibold">Hice:</strong> Línea completa de Merch para Evento anual |
+                        <strong class="font-semibold">Para este cliente:</strong> "Startup Connect Summit" |
+                        <strong class="font-semibold">Utilizando:</strong> Serigrafía, Diseño adaptable |
+                        <strong class="font-semibold">Resultado:</strong> Mayor engagement en redes sociales con un 45% de participantes usando los artículos.
+                    </p>
+                </div>
+                <div class="bg-gray-200 h-64 rounded-xl flex items-center justify-center text-gray-500">
+                    [BANNER: Diseño de Playera o Taza]
+                </div>
+            </div>
+        </section>
+
+        <section id="section-4" class="section-page min-h-screen flex items-center p-8">
+            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div class="bg-gray-200 h-64 rounded-xl flex items-center justify-center text-gray-500">
+                    [BANNER: Mockup de Pantalla UX/UI]
+                </div>
+                <div class="space-y-4">
+                    <h2 class="text-4xl font-bold text-blue-600">Mi Foco en UX/UI</h2>
+                    <p class="text-lg">Ahora aplico mi ojo para la estética a la resolución de problemas centrada en el usuario. Mis habilidades se enfocan en la investigación, prototipado y pruebas de usabilidad.</p>
+                    <p class="mt-4 text-gray-700 subtle-text">
+                        <strong class="font-semibold">Hice:</strong> Prototipo de aplicación móvil de finanzas |
+                        <strong class="font-semibold">Para este cliente:</strong> Proyecto personal / "FinTech Solutions" |
+                        <strong class="font-semibold">Utilizando:</strong> Figma, User Research, Pruebas A/B |
+                        <strong class="font-semibold">Resultado:</strong> Optimización del flujo de pago, reduciendo la tasa de abandono en un 22%.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-5" class="section-page min-h-screen flex items-center justify-center p-8">
+            <div class="max-w-4xl mx-auto text-center space-y-6">
+                <h2 class="text-4xl font-bold leading-tight">Formación y Próximos Pasos</h2>
+                <p class="text-xl">Mi transición está respaldada por una certificación en Diseño UX/UI (Google / IDF), combinada con mi experiencia profesional en diseño gráfico. Estoy listo para unirme a un equipo que valore la estética y la empatía.</p>
+                <p class="text-lg font-semibold">¡Hablemos de cómo puedo llevar la experiencia de tu producto al siguiente nivel!</p>
+                <div class="space-x-4 mt-6">
+                    <a id="cv-button" href="#" class="inline-block px-8 py-3 text-gray-900 border-2 border-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-all duration-300">Mi CV (PDF)</a>
+                    <a href="mailto:tu.email@ejemplo.com" class="inline-block px-8 py-3 text-white bg-blue-600 rounded-lg shadow-xl hover:bg-blue-500 transition-all duration-300">Contáctame por Email</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
